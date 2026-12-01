@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本東海交通センター - 情報センター</title>
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #c2410c;
+      --orange-soft: #fff7ed;
+      --ink: #1f2937;
+      --muted: #697386;
+      --line: #e7e9ee;
+      --paper: #ffffff;
+      --canvas: #f7f8fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      padding: 0 38px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 280px;
+      white-space: nowrap;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 18px;
+    }
+    nav {
+      display: flex;
+      gap: 30px;
+      height: 100%;
+      align-items: center;
+    }
+    nav a {
+      color: #4b5563;
+      text-decoration: none;
+      font-size: 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    nav a.active { color: var(--orange-dark); font-weight: 700; }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--orange);
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      display: grid;
+      place-items: center;
+      color: #667085;
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ffedd5;
+      color: var(--orange-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    .hero {
+      min-height: 190px;
+      border-radius: 18px;
+      padding: 34px 40px;
+      background:
+        radial-gradient(circle at 88% 35%, rgba(255,255,255,.55) 0 48px, transparent 49px),
+        linear-gradient(120deg, #fff3e8 0%, #ffe7d1 100%);
+      border: 1px solid #fed7aa;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 38px solid rgba(249,115,22,.08);
+      border-radius: 50%;
+      right: -70px;
+      top: -130px;
+    }
+    .hero-content { width: 720px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--orange-dark); font-size: 13px; font-weight: 800; margin-bottom: 7px; }
+    h1 { margin: 0 0 20px; font-size: 30px; letter-spacing: -1px; }
+    .search {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #f1cda9;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(194,65,12,.08);
+      padding: 0 8px 0 16px;
+    }
+    .search input {
+      border: 0;
+      outline: 0;
+      flex: 1;
+      font-size: 15px;
+      min-width: 0;
+    }
+    .search button {
+      height: 38px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--orange);
+      color: white;
+      padding: 0 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+    .quick-link {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-height: 84px;
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: .18s ease;
+    }
+    .quick-link:hover { transform: translateY(-2px); border-color: #fdba74; box-shadow: 0 8px 20px rgba(31,41,55,.05); }
+    .ad-slot {
+      min-height: 120px;
+      margin: 0 0 20px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: white;
+      border: 1px dashed #d0d5dd;
+      border-radius: 12px;
+    }
+    .ad-label {
+      align-self: flex-start;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: #f2f4f7;
+      color: #667085;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .ad-copy { flex: 1; }
+    .ad-copy strong { display: block; margin-bottom: 5px; font-size: 15px; }
+    .ad-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .ad-status { color: #667085; font-size: 12px; white-space: nowrap; }
+    .quick-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .quick-link strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .quick-link span { color: var(--muted); font-size: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.55fr .75fr;
+      gap: 20px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .panel-header h2 { margin: 0; font-size: 18px; }
+    .panel-header a { color: var(--orange-dark); font-size: 13px; text-decoration: none; font-weight: 700; }
+    .empty-state { margin: 0; padding: 28px 0 8px; border-top: 1px solid #edf0f3; color: var(--muted); text-align: center; font-size: 13px; }
+    .article {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 15px;
+      align-items: center;
+      padding: 15px 0;
+      border-top: 1px solid #edf0f3;
+    }
+    .article:first-of-type { border-top: 0; }
+    .thumb {
+      height: 58px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #fed7aa, #fb923c);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 22px;
+    }
+    .thumb.blue { background: linear-gradient(135deg, #bfdbfe, #60a5fa); }
+    .thumb.green { background: linear-gradient(135deg, #bbf7d0, #4ade80); }
+    .article h3 { margin: 0 0 7px; font-size: 15px; }
+    .article p { margin: 0; color: var(--muted); font-size: 12px; }
+    .tag {
+      display: inline-block;
+      color: #9a3412;
+      background: #ffedd5;
+      border-radius: 99px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .article time { color: #98a2b3; font-size: 12px; white-space: nowrap; }
+    .event {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid #edf0f3;
+    }
+    .event:first-of-type { border-top: 0; }
+    .date {
+      width: 48px;
+      height: 52px;
+      border: 1px solid #fed7aa;
+      border-radius: 9px;
+      text-align: center;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .date span { display: block; background: var(--orange-soft); color: var(--orange-dark); font-size: 11px; padding: 3px 0; }
+    .date strong { display: block; font-size: 19px; padding-top: 3px; }
+    .event h3 { font-size: 14px; margin: 3px 0 6px; }
+    .event p { font-size: 12px; color: var(--muted); margin: 0; }
+    @media (max-width: 900px) {
+      header { padding: 0 18px; }
+      nav { display: none; }
+      .brand { width: auto; }
+      main { padding: 20px 16px 48px; }
+      .quick-links { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .ad-slot { align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 28px 20px; }
+      h1 { font-size: 24px; }
+      .quick-links { grid-template-columns: 1fr; }
+      .ad-slot { flex-wrap: wrap; gap: 10px; padding: 16px; }
+      .ad-copy { flex-basis: calc(100% - 65px); }
+      .ad-status { margin-left: 52px; }
+      .article { grid-template-columns: 64px 1fr; }
+      .article time { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="bgm.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="brand-mark">東</div> 日本東海交通センター</div>
+    <nav>
+      <a class="active" href="#">ホーム</a>
+      <a href="notices.html">お知らせ</a>
+      <a href="general.html">バス車両紹介</a>
+      <a href="rail.html">鉄道車両・路線</a>
+      <a href="news.html">ニュース</a>
+      <a href="#">リンク集</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" aria-label="通知">♢</button>
+      <div class="avatar">YK</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">INFORMATION CENTER</div>
+        <h1>必要な情報を、すぐに見つける</h1>
+        <div class="search">
+          <input type="search" placeholder="路線・時刻・停留所を検索">
+          <button>検索</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-links" aria-label="よく使うページ">
+      <a class="quick-link" href="rail.html"><div class="quick-icon">▣</div><div><strong>鉄道車両・路線</strong><span>鉄道路線・車両情報</span></div></a>
+      <a class="quick-link" href="general.html"><div class="quick-icon">🚌</div><div><strong>バス車両紹介</strong><span>時刻表・車両情報</span></div></a>
+      <a class="quick-link" href="#"><div class="quick-icon">◷</div><div><strong>イベント予定</strong><span>開催予定を確認</span></div></a>
+      <a class="quick-link" href="#"><div class="quick-icon">↗</div><div><strong>関連サイト</strong><span>外部サービスへ移動</span></div></a>
+    </section>
+
+    <aside class="ad-slot" aria-label="広告">
+      <span class="ad-label">広告</span>
+      <div class="ad-copy">
+        <strong>広告スペース</strong>
+        <p>ここに広告動画・音声を設定できます。広告素材はまだ登録されていません。</p>
+      </div>
+      <span class="ad-status">広告素材未設定</span>
+    </aside>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-header"><h2>新着情報</h2><a href="news.html">すべて見る →</a></div>
+        <p class="empty-state">ニュースはありません</p>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-header"><h2>今後の予定</h2><a href="#">一覧 →</a></div>
+        <div class="event">
+          <div class="date"><span>12月</span><strong>24</strong></div>
+          <div><h3>年末特別イベント</h3><p>オンライン開催・14:00～</p></div>
+        </div>
+        <div class="event">
+          <div class="date"><span>1月</span><strong>08</strong></div>
+          <div><h3>新年のメッセージ</h3><p>メインホール・10:00～</p></div>
+        </div>
+        <div class="event">
+          <div class="date"><span>1月</span><strong>15</strong></div>
+          <div><h3>ヘルスチェック週間</h3><p>各拠点にて実施</p></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="bgm.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+#bgm-player {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  width: min(360px, calc(100vw - 32px));
+  padding: 14px;
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #e7e9ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, .16);
+  font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+}
+
+#bgm-player .bgm-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#bgm-player .bgm-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+#bgm-player select,
+#bgm-player button {
+  min-height: 38px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#bgm-player select {
+  min-width: 0;
+  padding: 0 9px;
+  color: #1f2937;
+  background: white;
+}
+
+#bgm-player button {
+  padding: 0 14px;
+  border-color: #f97316;
+  color: white;
+  background: #f97316;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#bgm-player button:hover { background: #c2410c; }
+
+#bgm-player .bgm-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #697386;
+  font-size: 12px;
+}
+
+#bgm-player input[type="range"] { flex: 1; min-width: 0; }
+
+#bgm-player .bgm-status {
+  min-height: 1em;
+  margin: 8px 0 0;
+  color: #697386;
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  #bgm-player { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お知らせ - 日本東海交通センター</title>
+  <style>
+    :root {
+      --orange: #f97316; --orange-dark: #c2410c; --ink: #1f2937;
+      --muted: #697386; --line: #e7e9ee; --canvas: #f7f8fa; --paper: #fff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; }
+    header { height: 72px; display: flex; align-items: center; padding: 0 38px; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; width: 280px; white-space: nowrap; color: var(--ink); font-size: 21px; font-weight: 800; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--orange); color: white; font-size: 18px; }
+    nav { display: flex; align-items: center; gap: 30px; height: 100%; }
+    nav a { display: flex; align-items: center; height: 100%; color: #4b5563; font-size: 14px; text-decoration: none; }
+    nav a.active { color: var(--orange-dark); font-weight: 700; border-bottom: 3px solid var(--orange); }
+    main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 64px; }
+    .breadcrumb { margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+    .breadcrumb a { color: var(--orange-dark); text-decoration: none; }
+    h1 { margin: 0 0 22px; font-size: 30px; }
+    .empty-state { padding: 48px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; color: var(--muted); text-align: center; font-size: 14px; }
+    .back { display: inline-block; margin-top: 22px; color: var(--orange-dark); font-size: 14px; font-weight: 700; text-decoration: none; }
+    @media (max-width: 900px) { header { padding: 0 18px; } nav { display: none; } .brand { width: auto; } main { padding: 20px 16px 48px; } }
+    @media (max-width: 560px) { h1 { font-size: 25px; } }
+  </style>
+  <link rel="stylesheet" href="bgm.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><span class="brand-mark">東</span>日本東海交通センター</a>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a class="active" href="notices.html" aria-current="page">お知らせ</a>
+      <a href="bus.html">バス案内</a>
+      <a href="general.html">バス車両紹介</a>
+      <a href="rail.html">鉄道車両・路線</a>
+      <a href="news.html">ニュース</a>
+    </nav>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / お知らせ</div>
+    <h1>お知らせ</h1>
+    <section aria-label="お知らせ一覧">
+      <p class="empty-state">お知らせはありません</p>
+    </section>
+    <a class="back" href="index.html">← ホームへ戻る</a>
+  </main>
+  <script src="bgm.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>バス案内 - 日本東海交通センター</title>
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #c2410c;
+      --orange-soft: #fff7ed;
+      --ink: #1f2937;
+      --muted: #697386;
+      --line: #e7e9ee;
+      --canvas: #f7f8fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      padding: 0 38px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 280px;
+      white-space: nowrap;
+      font-size: 21px;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 18px;
+    }
+    nav { display: flex; gap: 30px; height: 100%; align-items: center; }
+    nav a {
+      color: #4b5563;
+      text-decoration: none;
+      font-size: 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    nav a.active { color: var(--orange-dark); font-weight: 700; }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--orange);
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+    .breadcrumb { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .breadcrumb a { color: var(--orange-dark); text-decoration: none; }
+    h1 { margin: 0 0 24px; font-size: 30px; }
+    .toolbar {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .toolbar input, .toolbar select {
+      height: 44px;
+      border: 1px solid #dfe3e8;
+      border-radius: 8px;
+      padding: 0 12px;
+      background: white;
+      color: var(--ink);
+    }
+    .toolbar button {
+      height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--orange);
+      color: white;
+      padding: 0 22px;
+      font-weight: 700;
+    }
+    .route-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .route-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 20px;
+    }
+    .route-number {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .route-card h2 { font-size: 17px; margin: 0 0 9px; }
+    .route-card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 14px; }
+    .route-meta {
+      border-top: 1px solid #edf0f3;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: #667085;
+      font-size: 12px;
+    }
+    .status { color: #15803d; font-weight: 700; }
+    @media (max-width: 900px) {
+      header { padding: 0 18px; }
+      nav { display: none; }
+      .brand { width: auto; }
+      main { padding: 20px 16px 48px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .route-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .route-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="bgm.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><div class="brand-mark">東</div> 日本東海交通センター</a>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="notices.html">お知らせ</a>
+      <a class="active" href="general.html">バス車両紹介</a>
+      <a href="rail.html">鉄道車両・路線</a>
+      <a href="news.html">ニュース</a>
+      <a href="#">リンク集</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / バス案内</div>
+    <h1>バス路線一覧</h1>
+
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <a href="general.html" style="height:40px;display:flex;align-items:center;border-radius:8px;background:#f97316;color:white;text-decoration:none;padding:0 16px;font-size:13px;font-weight:700">車両紹介</a>
+      <a href="#" style="height:40px;display:flex;align-items:center;border:1px solid #e7e9ee;border-radius:8px;background:white;color:#4b5563;text-decoration:none;padding:0 16px;font-size:13px">空港連絡バス</a>
+      <a href="#" style="height:40px;display:flex;align-items:center;border:1px solid #e7e9ee;border-radius:8px;background:white;color:#4b5563;text-decoration:none;padding:0 16px;font-size:13px">高速バス</a>
+    </div>
+
+    <section class="toolbar" aria-label="バス路線検索">
+      <input type="search" placeholder="路線名・停留所名で検索">
+      <select aria-label="運行エリア">
+        <option>すべてのエリア</option>
+        <option>名古屋方面</option>
+        <option>岡崎方面</option>
+        <option>豊橋方面</option>
+      </select>
+      <button>検索</button>
+    </section>
+
+    <section class="route-grid">
+      <article class="route-card">
+        <span class="route-number">路線 101</span>
+        <h2>名古屋駅 - 藤が丘駅</h2>
+        <p>名古屋駅東口を起点に、主要駅と住宅地を結ぶ路線です。</p>
+        <div class="route-meta"><span>平日・土休日運行</span><span class="status">運行中</span></div>
+      </article>
+      <article class="route-card">
+        <span class="route-number">路線 203</span>
+        <h2>岡崎駅 - 東海センター前</h2>
+        <p>岡崎駅から東海地域の主要施設へ向かう路線です。</p>
+        <div class="route-meta"><span>平日運行</span><span class="status">運行中</span></div>
+      </article>
+      <article class="route-card">
+        <span class="route-number">路線 308</span>
+        <h2>豊橋駅 - 三河田原駅</h2>
+        <p>豊橋・田原方面を結ぶ連絡バス路線です。</p>
+        <div class="route-meta"><span>平日・土休日運行</span><span class="status">運行中</span></div>
+      </article>
+      <article class="route-card">
+        <span class="route-number">路線 410</span>
+        <h2>セントラル空港線</h2>
+        <p>主要駅と空港を結ぶ空港連絡バスです。</p>
+        <div class="route-meta"><span>毎日運行</span><span class="status">運行中</span></div>
+      </article>
+      <article class="route-card">
+        <span class="route-number">路線 520</span>
+        <h2>豊田市駅 - 中部公園前</h2>
+        <p>豊田市駅から公園・スポーツ施設方面へ向かう路線です。</p>
+        <div class="route-meta"><span>平日・土休日運行</span><span class="status">運行中</span></div>
+      </article>
+      <article class="route-card">
+        <span class="route-number">路線 601</span>
+        <h2>東海循環バス</h2>
+        <p>東海地域の主要施設を巡る循環バス路線です。</p>
+        <div class="route-meta"><span>土休日運行</span><span class="status">運行中</span></div>
+      </article>
+    </section>
+  </main>
+  <script src="bgm.js" defer></script>
+</body>
+</html>

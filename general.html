@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>車両紹介 - 日本東海交通センター</title>
+  <style>
+    :root {
+      --orange: #f97316;
+      --orange-dark: #c2410c;
+      --orange-soft: #fff7ed;
+      --ink: #1f2937;
+      --muted: #697386;
+      --line: #e7e9ee;
+      --canvas: #f7f8fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+    header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      padding: 0 38px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 280px;
+      white-space: nowrap;
+      font-size: 21px;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 18px;
+    }
+    nav { display: flex; gap: 30px; height: 72px; align-items: center; }
+    nav a {
+      color: #4b5563;
+      text-decoration: none;
+      font-size: 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    nav a.active { color: var(--orange-dark); font-weight: 700; }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--orange);
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+    .breadcrumb { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .breadcrumb a { color: var(--orange-dark); text-decoration: none; }
+    h1 { margin: 0 0 24px; font-size: 30px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tabs a {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: #4b5563;
+      text-decoration: none;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+    .tabs a.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+      font-weight: 700;
+    }
+    .route-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .route-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 20px;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .route-card:hover { transform: translateY(-2px); border-color: #fdba74; box-shadow: 0 8px 20px rgba(31,41,55,.06); }
+    .route-card.preparing .bus-image { display: none; }
+    .bus-image {
+      height: 110px;
+      border-radius: 9px;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .bus-image svg { width: 82%; max-height: 120px; }
+    .bus-image img { width: 58%; height: 72%; object-fit: contain; }
+    .route-number {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .route-card h2 { font-size: 17px; margin: 0 0 9px; }
+    .route-card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 14px; }
+    .route-meta {
+      border-top: 1px solid #edf0f3;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: #667085;
+      font-size: 12px;
+    }
+    .status { color: #15803d; font-weight: 700; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(31, 41, 55, .52);
+      padding: 24px;
+      place-items: center;
+    }
+    .modal.open { display: grid; }
+    .modal-dialog {
+      width: min(720px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(31,41,55,.24);
+    }
+    .modal-image {
+      height: 260px;
+      border-radius: 16px 16px 0 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+    }
+    .modal-image:empty { display: none; }
+    .modal-image svg { width: 78%; max-height: 220px; }
+    .modal-image img { width: 62%; height: 65%; object-fit: contain; border-radius: 12px; }
+    .modal-body { padding: 24px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    .modal-head h2 { margin: 0 0 8px; font-size: 22px; }
+    .close-button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      color: #667085;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-body p { color: var(--muted); line-height: 1.8; margin: 10px 0 18px; }
+    .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .spec {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+    }
+    .spec span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+    .spec strong { font-size: 14px; }
+    @media (max-width: 900px) {
+      header { padding: 0 18px; }
+      nav { display: none; }
+      .brand { width: auto; }
+      main { padding: 20px 16px 48px; }
+      .route-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .tabs { overflow-x: auto; }
+      .tabs a { white-space: nowrap; }
+      .route-grid { grid-template-columns: 1fr; }
+      .modal-image { height: 200px; }
+      .specs { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="bgm.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><div class="brand-mark">東</div> 日本東海交通センター</a>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="notices.html">お知らせ</a>
+      <a class="active" href="general.html">バス車両紹介</a>
+      <a href="rail.html">鉄道車両・路線</a>
+      <a href="news.html">ニュース</a>
+      <a href="#">リンク集</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / <a href="bus.html">バス車両紹介</a> / 車両紹介</div>
+    <h1>車両紹介</h1>
+
+    <div class="tabs" aria-label="バス区分">
+      <a class="active" href="general.html">車両紹介</a>
+      <a href="#">空港連絡バス</a>
+      <a href="#">高速バス</a>
+      <a href="#">コミュニティバス</a>
+    </div>
+
+    <section class="route-grid">
+      <article class="route-card" role="button" tabindex="0" data-title="東海バス いすゞエルガミオ" data-type="中型ノンステップ" data-capacity="65人" data-detail="東海バスで運行するいすゞエルガミオです。中型ノンステップバスで、低床設計と広い通路により乗降しやすい構造です。">
+        <div class="bus-image" aria-label="東海バス いすゞエルガミオの画像は準備中">
+          <span>画像準備中です。画像提供にご協力ください。</span>
+        </div>
+        <span class="route-number">中型ノンステップ</span>
+        <h2>東海バス いすゞエルガミオ</h2>
+        <p>東海バスで運行する中型ノンステップバスです。</p>
+        <div class="route-meta"><span>定員 65人</span></div>
+      </article>
+      <article class="route-card preparing" role="button" tabindex="0" data-title="車両情報準備中" data-type="準備中" data-capacity="準備中" data-company="準備中" data-detail="車両情報は現在準備中です。公開までお待ちください。">
+        <span class="route-number">準備中</span>
+        <h2>車両情報を準備中です</h2>
+        <p>詳細は準備ができ次第公開します。</p>
+        <div class="route-meta"><span>公開準備中</span></div>
+      </article>
+      <article class="route-card preparing" role="button" tabindex="0" data-title="車両情報準備中" data-type="準備中" data-capacity="準備中" data-company="準備中" data-detail="車両情報は現在準備中です。公開までお待ちください。">
+        <span class="route-number">準備中</span>
+        <h2>車両情報を準備中です</h2>
+        <p>詳細は準備ができ次第公開します。</p>
+        <div class="route-meta"><span>公開準備中</span></div>
+      </article>
+      <article class="route-card preparing" role="button" tabindex="0" data-title="車両情報準備中" data-type="準備中" data-capacity="準備中" data-company="準備中" data-detail="車両情報は現在準備中です。公開までお待ちください。">
+        <span class="route-number">準備中</span>
+        <h2>車両情報を準備中です</h2>
+        <p>詳細は準備ができ次第公開します。</p>
+        <div class="route-meta"><span>公開準備中</span></div>
+      </article>
+      <article class="route-card preparing" role="button" tabindex="0" data-title="車両情報準備中" data-type="準備中" data-capacity="準備中" data-company="準備中" data-detail="車両情報は現在準備中です。公開までお待ちください。">
+        <span class="route-number">準備中</span>
+        <h2>車両情報を準備中です</h2>
+        <p>詳細は準備ができ次第公開します。</p>
+        <div class="route-meta"><span>公開準備中</span></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal" id="vehicle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-image" id="modal-image" aria-label="車両画像"></div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <span class="route-number" id="modal-type"></span>
+            <h2 id="modal-title"></h2>
+          </div>
+          <button class="close-button" type="button" aria-label="閉じる">×</button>
+        </div>
+        <p id="modal-detail"></p>
+        <div class="specs">
+          <div class="spec"><span>定員</span><strong id="modal-capacity"></strong></div>
+          <div class="spec"><span>用途</span><strong>一般路線バス</strong></div>
+          <div class="spec"><span>会社</span><strong id="modal-company">東海バス</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("vehicle-modal");
+    const modalImage = document.getElementById("modal-image");
+    const modalTitle = document.getElementById("modal-title");
+    const modalType = document.getElementById("modal-type");
+    const modalDetail = document.getElementById("modal-detail");
+    const modalCapacity = document.getElementById("modal-capacity");
+
+    function openVehicle(card) {
+      modalTitle.textContent = card.dataset.title;
+      modalType.textContent = card.dataset.type;
+      modalDetail.textContent = card.dataset.detail;
+      modalCapacity.textContent = card.dataset.capacity;
+      document.getElementById("modal-company").textContent = card.dataset.company || "東海バス";
+      const image = card.querySelector(".bus-image");
+      modalImage.innerHTML = image ? image.innerHTML : "";
+      const illustration = modalImage.querySelector("svg");
+      if (illustration) {
+        illustration.style.width = "78%";
+        illustration.style.maxHeight = "220px";
+      }
+      modal.classList.add("open");
+      modal.querySelector(".close-button").focus();
+    }
+
+    function closeVehicle() {
+      modal.classList.remove("open");
+    }
+
+    document.querySelectorAll(".route-card").forEach(card => {
+      card.addEventListener("click", () => openVehicle(card));
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openVehicle(card);
+        }
+      });
+    });
+
+    document.querySelector(".close-button").addEventListener("click", closeVehicle);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeVehicle();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeVehicle();
+    });
+  </script>
+  <script src="bgm.js" defer></script>
+</body>
+</html>
